@@ -40,6 +40,11 @@ describe("authOptions", () => {
     expect(authOptions.pages?.signIn).toBe("/signin");
   });
 
+  it("força a escolha da conta Google no login", () => {
+    // No next-auth v4, o que passamos ao provider fica em `options` até ser mesclado com os padrões
+    expect(authOptions.providers[0].options?.authorization).toEqual({ params: { prompt: "select_account" } });
+  });
+
   it("só permite o login do admin", async () => {
     process.env.ADMIN_EMAIL = "dono@site.com";
     const signIn = authOptions.callbacks!.signIn!;
